@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen: Análisis Real y Desigualdades</title>
+    
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary: #2C3E50;
+            --accent: #16A085;
+            --success: #27AE60;
+            --danger: #E74C3C;
+            --bg: #F4F7F6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        h1 { text-align: center; color: var(--primary); font-size: 1.8em; margin-bottom: 5px; }
+        .score-box { text-align: center; color: var(--accent); font-weight: bold; margin-bottom: 25px; font-size: 1.1em; }
+
+        .question-card {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        .question-text { font-weight: 600; margin-bottom: 15px; color: #34495E; font-size: 1.05em; line-height: 1.5; }
+
+        /* Usamos Grid para que las 5 opciones se acomoden bonito en celular o PC */
+        .options-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
+            gap: 10px; 
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover { border-color: var(--accent); background: #f0fdfa; }
+
+        input[type="radio"] { margin-right: 10px; transform: scale(1.1); }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .btn-submit:hover { background: #34495E; }
+
+        #results {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .correct-answer { background-color: #dcfce7 !important; border-color: #22c55e !important; }
+        .wrong-answer { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.5em; }
+            .options-grid { grid-template-columns: 1fr; } /* En pantallas muy pequeñas, una opción debajo de otra */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Examen: Desigualdades y Axiomas</h1>
+    <div class="score-box">Sistema de Evaluación Vigesimal (0 - 20)</div>
+
+    <form id="quiz-form">
+        
+        <div class="question-card">
+            <div class="question-text">1. Indique el valor de verdad de las siguientes proposiciones:<br>
+            I. $\forall a, b \in \mathbb{R}: (a+b)^2 \ge 4ab$<br>
+            II. $\forall a, b \in \mathbb{R}: a^3 - b^3 \ge a^2 - b^2$<br>
+            III. Si $x > m$ y $x^2 > n$ entonces $x^2 + x > m + n$</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q1" value="A"> A) VVV</label>
+                <label class="option-label"><input type="radio" name="q1" value="B"> B) VFV</label>
+                <label class="option-label"><input type="radio" name="q1" value="C"> C) VFF</label>
+                <label class="option-label"><input type="radio" name="q1" value="D"> D) FFV</label>
+                <label class="option-label"><input type="radio" name="q1" value="E"> E) FVF</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">2. Si $a \in \mathbb{R}^+$ y $(-b) \in \mathbb{R}^+$, ¿cuál(es) de las siguientes afirmaciones son verdaderas?<br>
+            I. $(b - a)(ab)^{-1} \in \mathbb{R}^+$<br>
+            II. $[a(-b)]^{-1} \in \mathbb{R}^+$<br>
+            III. $[(-a)(b^{-1})(-b)] \in \mathbb{R}^+$</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q2" value="A"> A) Solo I</label>
+                <label class="option-label"><input type="radio" name="q2" value="B"> B) Solo II</label>
+                <label class="option-label"><input type="radio" name="q2" value="C"> C) I $\land$ II</label>
+                <label class="option-label"><input type="radio" name="q2" value="D"> D) II $\land$ III</label>
+                <label class="option-label"><input type="radio" name="q2" value="E"> E) I, II, III</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">3. Sean $a > 0$ y $b > 0$. Indicar el valor de verdad de las siguientes afirmaciones:<br>
+            I. $a^2 > b^2$ si y solo si $a > b$<br>
+            II. $a^2 < b$ si y solo si $-\sqrt{b} < a$ y $a < \sqrt{b}$<br>
+            III. $ab + \frac{1}{4ab} > 1$</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q3" value="A"> A) VVF</label>
+                <label class="option-label"><input type="radio" name="q3" value="B"> B) VFV</label>
+                <label class="option-label"><input type="radio" name="q3" value="C"> C) FVV</label>
+                <label class="option-label"><input type="radio" name="q3" value="D"> D) VVV</label>
+                <label class="option-label"><input type="radio" name="q3" value="E"> E) FFF</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">4. Determine el valor de verdad de las siguientes proposiciones:<br>
+            I. $\forall a, b \in \mathbb{R}^+: a \neq b, a + b < \frac{a^2}{b} + \frac{b^2}{a}$<br>
+            II. $\forall x \in \mathbb{R}: \frac{x^4}{x^8 + 1} \ge \frac{1}{2}$<br>
+            III. $\forall x \in \mathbb{R}: x + \frac{1}{x} \ge 2$</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q4" value="A"> A) VVF</label>
+                <label class="option-label"><input type="radio" name="q4" value="B"> B) FFV</label>
+                <label class="option-label"><input type="radio" name="q4" value="C"> C) VFV</label>
+                <label class="option-label"><input type="radio" name="q4" value="D"> D) VFF</label>
+                <label class="option-label"><input type="radio" name="q4" value="E"> E) FFF</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">5. Indicar verdadero o falso de las afirmaciones siguientes:<br>
+            I. $\forall a, b \in \mathbb{R}^+: \sqrt{ab} \le \frac{a+b}{2}$<br>
+            II. $\forall a, b, c \in \mathbb{R}: a^2 + b^2 + c^2 \ge ab + ac + bc$<br>
+            III. $\forall a, b, c \in \mathbb{R}^+: (a+b)(a+c)(b+c) \ge 8abc$</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q5" value="A"> A) VVV</label>
+                <label class="option-label"><input type="radio" name="q5" value="B"> B) VVF</label>
+                <label class="option-label"><input type="radio" name="q5" value="C"> C) VFV</label>
+                <label class="option-label"><input type="radio" name="q5" value="D"> D) FFV</label>
+                <label class="option-label"><input type="radio" name="q5" value="E"> E) FFF</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">6. Sea el intervalo $M = \langle -2 ; 6 ]$. Indique el número de proposiciones verdaderas:<br>
+            I. 6 es el supremo de M<br>
+            II. 6 es el máximo valor de M<br>
+            III. $-2$ es el ínfimo de M<br>
+            IV. $-2$ es el mínimo valor de M</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q6" value="A"> A) 0</label>
+                <label class="option-label"><input type="radio" name="q6" value="B"> B) 1</label>
+                <label class="option-label"><input type="radio" name="q6" value="C"> C) 2</label>
+                <label class="option-label"><input type="radio" name="q6" value="D"> D) 3</label>
+                <label class="option-label"><input type="radio" name="q6" value="E"> E) 4</label>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">7. Dado el conjunto $A = \left\{ \frac{1}{n} \mid n \in \mathbb{N} \right\}$. Indique el valor de verdad de las proposiciones:<br>
+            I. El ínfimo del conjunto A es 0.<br>
+            II. El supremo del conjunto A es 1.<br>
+            III. El mínimo elemento del conjunto A es 0.</div>
+            <div class="options-grid">
+                <label class="option-label"><input type="radio" name="q7" value="A"> A) VVV</label>
+                <label class="option-label"><input type="radio" name="q7" value="B"> B) VVF</label>
+                <label class="option-label"><input type="radio" name="q7" value="C"> C) VFV</label>
+                <label class="option-label"><input type="radio" name="q7" value="D"> D) FVV</label>
+                <label class="option-label"><input type="radio" name="q7" value="E"> E) FFF</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="evaluateQuiz()">Terminar y Ver Calificación</button>
+    </form>
+
+    <div id="results"></div>
+</div>
+
+<script>
+    // Claves exactas de las 7 preguntas
+    const keys = { q1:'B', q2:'E', q3:'A', q4:'D', q5:'A', q6:'D', q7:'B' };
+
+    function evaluateQuiz() {
+        let correct = 0;
+        const total = 7;
+        
+        for(let i=1; i<=total; i++) {
+            let q = 'q'+i;
+            let selected = document.querySelector(`input[name="${q}"]:checked`);
+            let correctVal = keys[q];
+            
+            // Mostrar la respuesta correcta visualmente (en verde)
+            let correctLabel = document.querySelector(`input[name="${q}"][value="${correctVal}"]`).parentElement;
+            correctLabel.classList.add('correct-answer');
+
+            if(selected) {
+                if(selected.value === correctVal) {
+                    correct++;
+                } else {
+                    // Marcar la equivocación del alumno (en rojo)
+                    selected.parentElement.classList.add('wrong-answer');
+                }
+            }
+        }
+
+        // Cálculo Vigesimal estricto (Redondeado al entero más cercano)
+        let finalGrade = Math.round((correct / total) * 20);
+        
+        let resultsDiv = document.getElementById('results');
+        resultsDiv.style.display = 'block';
+        
+        // Estilos dependiendo de si aprobó (>= 11) o reprobó
+        let bgColor = finalGrade >= 11 ? '#dcfce7' : '#fee2e2';
+        let textColor = finalGrade >= 11 ? '#166534' : '#991b1b';
+        let feedback = finalGrade >= 11 ? '¡Examen Aprobado!' : 'Requiere repasar la teoría.';
+        
+        resultsDiv.style.backgroundColor = bgColor;
+        resultsDiv.style.color = textColor;
+        resultsDiv.innerHTML = `Nota Final: ${finalGrade} / 20 <br><small style="font-size: 0.7em;">(${correct} de ${total} aciertos) - ${feedback}</small>`;
+        
+        // Scroll automático hacia la nota
+        resultsDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
